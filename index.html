@@ -1,158 +1,716 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Smart Campus · Dayeh University</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#0b4a2a;--deep:#073620;--paper:#f1f7f1;--card:#fff;--sign:#a6e36a;--ok:#1f7a3d;--no:#b3261e;--mute:#4f655a;--line:#d3e3d5;
---leaf:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23a6e36a' stroke-opacity='.22' stroke-width='2'%3E%3Cpath d='M30 70C30 40 50 22 78 18c4 28-10 52-48 52z'/%3E%3Cpath d='M30 70L66 34'/%3E%3Cpath d='M92 112c0-18 12-28 28-31 2 17-6 31-28 31z' transform='translate(-60 -4)'/%3E%3C/g%3E%3C/svg%3E")}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif}
-h1,h2,h3,.brand,.plate b,.code{font-family:"Bricolage Grotesque",sans-serif}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-a{color:inherit}
-:focus-visible{outline:3px solid #2e9a57;outline-offset:2px}
-/* nav */
-.nav{position:sticky;top:0;z-index:10;background:var(--deep);color:#fff}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none}
-.brand svg{width:26px;height:26px}.brand small{font:400 13px "Source Sans 3";opacity:.75;margin-left:4px}
-.menu{display:flex;gap:6px}
-.menu a{text-decoration:none;padding:8px 14px;border-radius:99px;font-weight:600;font-size:16px}
-.menu a:hover{background:rgba(255,255,255,.12)}
-.menu a.cta{background:var(--sign);color:var(--deep)}
-#burger{display:none;background:none;border:0;color:#fff;font-size:28px;cursor:pointer}
-@media(max-width:720px){#burger{display:block}.brand small{display:none}
- .menu{display:none;position:absolute;top:60px;left:0;right:0;background:var(--deep);flex-direction:column;padding:8px 20px 16px}
- .menu.open{display:flex}}
-/* hero */
-.hero{background:var(--ink) var(--leaf);background-size:120px;color:#fff;position:relative;overflow:hidden}
-.hero .wrap{padding:54px 20px 70px;position:relative}
-.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:0 0 12px;font-weight:800;max-width:640px}
-.hero p{font-size:19px;max-width:520px;margin:0 0 24px;opacity:.9}
-.bigleaf{position:absolute;right:-40px;bottom:-60px;width:340px;opacity:.16}
-.search{display:flex;max-width:560px;background:#fff;border-radius:14px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-.search input{flex:1;border:0;padding:12px 14px;font:inherit;color:var(--ink);background:none;min-width:0}
-.search input:focus{outline:none}
-.search button{border:0;background:var(--ink);color:#fff;border-radius:10px;padding:0 18px;font-weight:600;font-size:16px;font-family:inherit;cursor:pointer}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.chip{border:1.5px solid rgba(255,255,255,.5);background:none;color:#fff;border-radius:99px;padding:6px 14px;font-weight:600;font-size:15px;font-family:inherit;cursor:pointer}
-.chip.on{background:var(--sign);color:var(--deep);border-color:var(--sign)}
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:28px;background:var(--paper);border-radius:28px 28px 0 0}
-/* sections */
-section{padding:36px 0}
-h2{font-size:28px;margin:0 0 4px;font-weight:800}.lead{color:var(--mute);margin:0 0 20px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:-6px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
-.stat b{display:block;font:800 32px "Bricolage Grotesque";color:var(--ink)}.stat span{color:var(--mute);font-size:15px}
-.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
-.row{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-decoration:none}
-.row:hover{border-color:var(--ink)}
-.code{min-width:76px;text-align:center;background:var(--ink);color:var(--sign);font-weight:800;font-size:18px;padding:10px 6px;border-radius:8px}
-.row span{display:block;color:var(--mute);font-size:15px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;border-top:5px solid var(--sign)}
-.step h3{margin:0 0 4px;font-size:20px}.step p{margin:0;color:var(--mute)}
-.band{background:var(--ink) var(--leaf);background-size:120px;color:#fff;border-radius:18px;padding:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
-.band h2{margin:0}.band p{margin:4px 0 0;opacity:.85}
-.btn{display:inline-block;text-align:center;padding:13px 20px;border-radius:12px;font-weight:600;text-decoration:none;border:2px solid var(--ink);color:var(--ink)}
-.btn.main{background:var(--ink);color:#fff}.band .btn{background:var(--sign);border-color:var(--sign);color:var(--deep)}
-footer{background:var(--deep);color:#cfe3d4;padding:26px 0;font-size:15px;margin-top:20px}
-.msg{color:var(--mute);padding:14px 0}
-/* room page */
-.rhead{background:var(--ink) var(--leaf);background-size:120px;padding:30px 0 44px;color:#fff;position:relative}
-.rhead::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:24px;background:var(--paper);border-radius:24px 24px 0 0}
-.plate b{display:block;font-size:clamp(52px,12vw,88px);line-height:1;color:var(--sign);font-weight:800;word-break:break-word}
-.plate p{margin:6px 0 0;font-size:19px}
-.status{display:inline-block;margin:0 0 18px;padding:6px 14px;border-radius:99px;font-weight:600;color:#fff}
-.status.ok{background:var(--ok)}.status.no{background:var(--no)}.status.busy{background:#8a5a00}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:720px){.cols{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.cols h2{font-size:21px;margin:18px 0 8px}
-.sch{list-style:none;margin:0;padding:0}.sch li{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
-.sch li:last-child{border:0}.sch time{min-width:118px;font-weight:600}.sch .now{background:#e6f5d6;margin:0 -8px;padding:8px;border-radius:8px}
-.btns{display:grid;gap:10px;margin-top:22px}
-.route{list-style:none;margin:0;padding:0;counter-reset:s}
-.route li{position:relative;padding:0 0 18px 44px;counter-increment:s}
-.route li:last-child{padding-bottom:0}
-.route li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--sign);font:800 15px "Bricolage Grotesque";display:grid;place-items:center}
-.route li:not(:last-child)::after{content:"";position:absolute;left:14px;top:32px;bottom:2px;width:2px;background:var(--line)}
-.route li:last-child::before{background:var(--sign);color:var(--deep)}
-.plan{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
-.plan img{display:block;width:100%;height:auto}
-.plan i{position:absolute;width:22px;height:22px;margin:-22px 0 0 -11px;background:#d92d20;border:3px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 2px 6px rgba(0,0,0,.4)}
-</style></head><body>
-<nav class="nav"><div class="wrap">
- <a class="brand" href="index.html"><svg viewBox="0 0 32 32"><path d="M5 22C5 11 12 5 27 4c1 11-4 19-22 18z" fill="#a6e36a"/><path d="M5 27L20 12" stroke="#073620" stroke-width="2" fill="none"/></svg>Smart Campus<small>Dayeh University</small></a>
- <button id="burger" aria-label="Menu">☰</button>
- <div class="menu" id="menu"><a href="index.html">Home</a><a href="index.html#places">Places</a><a href="index.html#how">How to use</a><a href="index.html#about">About</a><a class="cta" id="navReport" href="index.html#report">Report a problem</a></div>
-</div></nav>
-<main id="app"><div class="wrap"><p class="msg">Loading…</p></div></main>
-<footer><div class="wrap">Smart Campus · a student project for Dayeh University. Information may change; check with the school office when in doubt.</div></footer>
-<script>
-// 1) PASTE your Google Sheets "Publish to web" CSV link here:
-const SHEET_CSV_URL = "";
-// 2) Optional: one Google Form link for general problem reports:
-const REPORT_URL = "";
-// Columns: id, name, building, floor, type, open_time, close_time, directions, map_url, report_url, schedule, lat, lng, steps, floor_img, pin_x, pin_y
-// steps: short route inside the building, separated by > (e.g. Main entrance>Lift to 3F>Turn left>Room B301)
-// floor_img: floor plan image (file in this folder or https link); pin_x / pin_y: pin position in % (0-100)
-// lat/lng = building coordinates (in Google Maps: press and hold the building, copy the two numbers). Used by the Navigate button.
-// type: Classroom / Library / Food / Office (used by the filter buttons)
+<html lang="en">
 
-const DEMO = `id,name,building,floor,type,open_time,close_time,directions,map_url,report_url,schedule,lat,lng,steps,floor_img,pin_x,pin_y
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Smart Campus · Dayeh University</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0b4a2a;
+      --deep: #073620;
+      --paper: #f1f7f1;
+      --card: #fff;
+      --sign: #a6e36a;
+      --ok: #1f7a3d;
+      --no: #b3261e;
+      --mute: #4f655a;
+      --line: #d3e3d5;
+      --leaf: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23a6e36a' stroke-opacity='.22' stroke-width='2'%3E%3Cpath d='M30 70C30 40 50 22 78 18c4 28-10 52-48 52z'/%3E%3Cpath d='M30 70L66 34'/%3E%3Cpath d='M92 112c0-18 12-28 28-31 2 17-6 31-28 31z' transform='translate(-60 -4)'/%3E%3C/g%3E%3C/svg%3E")
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 70px
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 17px/1.55 "Source Sans 3", system-ui, sans-serif
+    }
+
+    h1,
+    h2,
+    h3,
+    .brand,
+    .plate b,
+    .code {
+      font-family: "Bricolage Grotesque", sans-serif
+    }
+
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px
+    }
+
+    a {
+      color: inherit
+    }
+
+    :focus-visible {
+      outline: 3px solid #2e9a57;
+      outline-offset: 2px
+    }
+
+    /* nav */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--deep);
+      color: #fff
+    }
+
+    .nav .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 20px;
+      text-decoration: none
+    }
+
+    .brand svg {
+      width: 26px;
+      height: 26px
+    }
+
+    .brand small {
+      font: 400 13px "Source Sans 3";
+      opacity: .75;
+      margin-left: 4px
+    }
+
+    .menu {
+      display: flex;
+      gap: 6px
+    }
+
+    .menu a {
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 99px;
+      font-weight: 600;
+      font-size: 16px
+    }
+
+    .menu a:hover {
+      background: rgba(255, 255, 255, .12)
+    }
+
+    .menu a.cta {
+      background: var(--sign);
+      color: var(--deep)
+    }
+
+    #burger {
+      display: none;
+      background: none;
+      border: 0;
+      color: #fff;
+      font-size: 28px;
+      cursor: pointer
+    }
+
+    @media(max-width:720px) {
+      #burger {
+        display: block
+      }
+
+      .brand small {
+        display: none
+      }
+
+      .menu {
+        display: none;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        right: 0;
+        background: var(--deep);
+        flex-direction: column;
+        padding: 8px 20px 16px
+      }
+
+      .menu.open {
+        display: flex
+      }
+    }
+
+    /* hero */
+    .hero {
+      background: var(--ink) var(--leaf);
+      background-size: 120px;
+      color: #fff;
+      position: relative;
+      overflow: hidden
+    }
+
+    .hero .wrap {
+      padding: 54px 20px 70px;
+      position: relative
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 6vw, 58px);
+      line-height: 1.05;
+      margin: 0 0 12px;
+      font-weight: 800;
+      max-width: 640px
+    }
+
+    .hero p {
+      font-size: 19px;
+      max-width: 520px;
+      margin: 0 0 24px;
+      opacity: .9
+    }
+
+    .bigleaf {
+      position: absolute;
+      right: -40px;
+      bottom: -60px;
+      width: 340px;
+      opacity: .16
+    }
+
+    .search {
+      display: flex;
+      max-width: 560px;
+      background: #fff;
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .25)
+    }
+
+    .search input {
+      flex: 1;
+      border: 0;
+      padding: 12px 14px;
+      font: inherit;
+      color: var(--ink);
+      background: none;
+      min-width: 0
+    }
+
+    .search input:focus {
+      outline: none
+    }
+
+    .search button {
+      border: 0;
+      background: var(--ink);
+      color: #fff;
+      border-radius: 10px;
+      padding: 0 18px;
+      font-weight: 600;
+      font-size: 16px;
+      font-family: inherit;
+      cursor: pointer
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px
+    }
+
+    .chip {
+      border: 1.5px solid rgba(255, 255, 255, .5);
+      background: none;
+      color: #fff;
+      border-radius: 99px;
+      padding: 6px 14px;
+      font-weight: 600;
+      font-size: 15px;
+      font-family: inherit;
+      cursor: pointer
+    }
+
+    .chip.on {
+      background: var(--sign);
+      color: var(--deep);
+      border-color: var(--sign)
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 28px;
+      background: var(--paper);
+      border-radius: 28px 28px 0 0
+    }
+
+    /* sections */
+    section {
+      padding: 36px 0
+    }
+
+    h2 {
+      font-size: 28px;
+      margin: 0 0 4px;
+      font-weight: 800
+    }
+
+    .lead {
+      color: var(--mute);
+      margin: 0 0 20px
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: -6px
+    }
+
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center
+    }
+
+    .stat b {
+      display: block;
+      font: 800 32px "Bricolage Grotesque";
+      color: var(--ink)
+    }
+
+    .stat span {
+      color: var(--mute);
+      font-size: 15px
+    }
+
+    .list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      text-decoration: none
+    }
+
+    .row:hover {
+      border-color: var(--ink)
+    }
+
+    .code {
+      min-width: 76px;
+      text-align: center;
+      background: var(--ink);
+      color: var(--sign);
+      font-weight: 800;
+      font-size: 18px;
+      padding: 10px 6px;
+      border-radius: 8px
+    }
+
+    .row span {
+      display: block;
+      color: var(--mute);
+      font-size: 15px
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px
+    }
+
+    .step {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      border-top: 5px solid var(--sign)
+    }
+
+    .step h3 {
+      margin: 0 0 4px;
+      font-size: 20px
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--mute)
+    }
+
+    .band {
+      background: var(--ink) var(--leaf);
+      background-size: 120px;
+      color: #fff;
+      border-radius: 18px;
+      padding: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .band h2 {
+      margin: 0
+    }
+
+    .band p {
+      margin: 4px 0 0;
+      opacity: .85
+    }
+
+    .btn {
+      display: inline-block;
+      text-align: center;
+      padding: 13px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 2px solid var(--ink);
+      color: var(--ink)
+    }
+
+    .btn.main {
+      background: var(--ink);
+      color: #fff
+    }
+
+    .band .btn {
+      background: var(--sign);
+      border-color: var(--sign);
+      color: var(--deep)
+    }
+
+    footer {
+      background: var(--deep);
+      color: #cfe3d4;
+      padding: 26px 0;
+      font-size: 15px;
+      margin-top: 20px
+    }
+
+    .msg {
+      color: var(--mute);
+      padding: 14px 0
+    }
+
+    /* room page */
+    .rhead {
+      background: var(--ink) var(--leaf);
+      background-size: 120px;
+      padding: 30px 0 44px;
+      color: #fff;
+      position: relative
+    }
+
+    .rhead::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 24px;
+      background: var(--paper);
+      border-radius: 24px 24px 0 0
+    }
+
+    .plate b {
+      display: block;
+      font-size: clamp(52px, 12vw, 88px);
+      line-height: 1;
+      color: var(--sign);
+      font-weight: 800;
+      word-break: break-word
+    }
+
+    .plate p {
+      margin: 6px 0 0;
+      font-size: 19px
+    }
+
+    .status {
+      display: inline-block;
+      margin: 0 0 18px;
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-weight: 600;
+      color: #fff
+    }
+
+    .status.ok {
+      background: var(--ok)
+    }
+
+    .status.no {
+      background: var(--no)
+    }
+
+    .status.busy {
+      background: #8a5a00
+    }
+
+    .cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px
+    }
+
+    @media(max-width:720px) {
+      .cols {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px
+    }
+
+    .cols h2 {
+      font-size: 21px;
+      margin: 18px 0 8px
+    }
+
+    .sch {
+      list-style: none;
+      margin: 0;
+      padding: 0
+    }
+
+    .sch li {
+      display: flex;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .sch li:last-child {
+      border: 0
+    }
+
+    .sch time {
+      min-width: 118px;
+      font-weight: 600
+    }
+
+    .sch .now {
+      background: #e6f5d6;
+      margin: 0 -8px;
+      padding: 8px;
+      border-radius: 8px
+    }
+
+    .btns {
+      display: grid;
+      gap: 10px;
+      margin-top: 22px
+    }
+
+    .route {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      counter-reset: s
+    }
+
+    .route li {
+      position: relative;
+      padding: 0 0 18px 44px;
+      counter-increment: s
+    }
+
+    .route li:last-child {
+      padding-bottom: 0
+    }
+
+    .route li::before {
+      content: counter(s);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--sign);
+      font: 800 15px "Bricolage Grotesque";
+      display: grid;
+      place-items: center
+    }
+
+    .route li:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: 14px;
+      top: 32px;
+      bottom: 2px;
+      width: 2px;
+      background: var(--line)
+    }
+
+    .route li:last-child::before {
+      background: var(--sign);
+      color: var(--deep)
+    }
+
+    .plan {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff
+    }
+
+    .plan img {
+      display: block;
+      width: 100%;
+      height: auto
+    }
+
+    .plan i {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      margin: -22px 0 0 -11px;
+      background: #d92d20;
+      border: 3px solid #fff;
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, .4)
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="nav">
+    <div class="wrap">
+      <a class="brand" href="index.html"><svg viewBox="0 0 32 32">
+          <path d="M5 22C5 11 12 5 27 4c1 11-4 19-22 18z" fill="#a6e36a" />
+          <path d="M5 27L20 12" stroke="#073620" stroke-width="2" fill="none" />
+        </svg>Smart Campus<small>Dayeh University</small></a>
+      <button id="burger" aria-label="Menu">☰</button>
+      <div class="menu" id="menu"><a href="index.html">Home</a><a href="index.html#places">Places</a><a
+          href="index.html#how">How to use</a><a href="index.html#about">About</a><a class="cta" id="navReport"
+          href="index.html#report">Report a problem</a></div>
+    </div>
+  </nav>
+  <main id="app">
+    <div class="wrap">
+      <p class="msg">Loading…</p>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">Smart Campus · a student project for Dayeh University. Information may change; check with the
+      school office when in doubt.</div>
+  </footer>
+  <script>
+    // 1) PASTE your Google Sheets "Publish to web" CSV link here:
+    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT1mUhePmXsTrspg-po5-yWtMTx-sIXY0J35RoFKhoBfRg8kIQUyCto4laMtkW2hGH3IXTDLuKtIjPU/pub?gid=338483929&single=true&output=csv";
+    // 2) Optional: one Google Form link for general problem reports:
+    const REPORT_URL = "";
+    // Columns: id, name, building, floor, type, open_time, close_time, directions, map_url, report_url, schedule, lat, lng, steps, floor_img, pin_x, pin_y
+    // steps: short route inside the building, separated by > (e.g. Main entrance>Lift to 3F>Turn left>Room B301)
+    // floor_img: floor plan image (file in this folder or https link); pin_x / pin_y: pin position in % (0-100)
+    // lat/lng = building coordinates (in Google Maps: press and hold the building, copy the two numbers). Used by the Navigate button.
+    // type: Classroom / Library / Food / Office (used by the filter buttons)
+
+    const DEMO = `id,name,building,floor,type,open_time,close_time,directions,map_url,report_url,schedule,lat,lng,steps,floor_img,pin_x,pin_y
 H301,Lecture Room H301,Building H (Engineering),3,Classroom,08:00,18:00,"Enter Building H, take the lift to 3F, turn left.",https://maps.google.com,,"Fri 09:00-11:00 Calculus; Fri 13:00-15:00 Physics",24.0004119,120.5984017,Main entrance>Take the lift to 3F>Turn left along the corridor>H301 is the 2nd door on your left,plans/floor-3f.svg,15,24
 H302,Lecture Room H302,Building H (Engineering),3,Classroom,08:00,18:00,"Next to H301 on the 3rd floor.",https://maps.google.com,,,24.0004119,120.5984017,Main entrance>Take the lift to 3F>Turn left along the corridor>H302 is the 3rd door on your left,plans/floor-3f.svg,36,24
 LIB,Library,Building A,2,Library,08:00,21:00,"Main entrance of Building A, go up to 2F.",https://maps.google.com,,,23.9995,120.5775,,,,
 CAF,Cafeteria,Student Center,1,Food,07:00,19:00,"Ground floor of the Student Center.",https://maps.google.com,,,23.9985,120.5770,,,,
 OFF,Department Office,Building C,1,Office,09:00,17:00,"Building C, first door on the right.",https://maps.google.com,,,23.9992,120.5785,,,,`;
 
-const $=document.getElementById("app");
-document.getElementById("burger").onclick=()=>document.getElementById("menu").classList.toggle("open");
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const safe=u=>/^https?:\/\//i.test(u||"")?u:"";
-if(safe(REPORT_URL))document.getElementById("navReport").href=REPORT_URL;
+    const $ = document.getElementById("app");
+    document.getElementById("burger").onclick = () => document.getElementById("menu").classList.toggle("open");
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const safe = u => /^https?:\/\//i.test(u || "") ? u : "";
+    if (safe(REPORT_URL)) document.getElementById("navReport").href = REPORT_URL;
 
-function parseCSV(t){const rows=[];let r=[],f="",q=false;
- for(let i=0;i<t.length;i++){const c=t[i];
-  if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
-  else if(c=='"')q=true;else if(c==","){r.push(f);f=""}
-  else if(c=="\n"||c=="\r"){if(c=="\r"&&t[i+1]=="\n")i++;r.push(f);rows.push(r);r=[];f=""}
-  else f+=c}
- if(f||r.length){r.push(f);rows.push(r)}
- const h=rows.shift().map(x=>x.trim().toLowerCase());
- return rows.filter(x=>x.some(v=>v.trim())).map(x=>Object.fromEntries(h.map((k,i)=>[k,(x[i]||"").trim()])));}
-const mins=s=>{const m=/(\d{1,2}):(\d{2})/.exec(s||"");return m?+m[1]*60+ +m[2]:null};
-const DAYS=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
-const schedule=r=>(r.schedule||"").split(";").map(s=>s.trim()).filter(Boolean).map(s=>{
- const m=/^(\w{3})\s+(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})\s*(.*)$/.exec(s);
- return m?{day:m[1],a:mins(m[2]),b:mins(m[3]),t1:m[2],t2:m[3],what:m[4]}:null}).filter(Boolean);
-function status(r,now){
- const o=mins(r.open_time),c=mins(r.close_time),n=now.getHours()*60+now.getMinutes();
- if(o!=null&&c!=null&&(n<o||n>=c))return["no","Closed now"];
- if(schedule(r).some(s=>s.day==DAYS[now.getDay()]&&n>=s.a&&n<s.b))return["busy","In class now"];
- return["ok","Open and free now"]}
+    function parseCSV(t) {
+      const rows = []; let r = [], f = "", q = false;
+      for (let i = 0; i < t.length; i++) {
+        const c = t[i];
+        if (q) { if (c == '"') { if (t[i + 1] == '"') { f += '"'; i++ } else q = false } else f += c }
+        else if (c == '"') q = true; else if (c == ",") { r.push(f); f = "" }
+        else if (c == "\n" || c == "\r") { if (c == "\r" && t[i + 1] == "\n") i++; r.push(f); rows.push(r); r = []; f = "" }
+        else f += c
+      }
+      if (f || r.length) { r.push(f); rows.push(r) }
+      const h = rows.shift().map(x => x.trim().toLowerCase());
+      return rows.filter(x => x.some(v => v.trim())).map(x => Object.fromEntries(h.map((k, i) => [k, (x[i] || "").trim()])));
+    }
+    const mins = s => { const m = /(\d{1,2}):(\d{2})/.exec(s || ""); return m ? +m[1] * 60 + +m[2] : null };
+    const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    const schedule = r => (r.schedule || "").split(";").map(s => s.trim()).filter(Boolean).map(s => {
+      const m = /^(\w{3})\s+(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})\s*(.*)$/.exec(s);
+      return m ? { day: m[1], a: mins(m[2]), b: mins(m[3]), t1: m[2], t2: m[3], what: m[4] } : null
+    }).filter(Boolean);
+    function status(r, now) {
+      const o = mins(r.open_time), c = mins(r.close_time), n = now.getHours() * 60 + now.getMinutes();
+      if (o != null && c != null && (n < o || n >= c)) return ["no", "Closed now"];
+      if (schedule(r).some(s => s.day == DAYS[now.getDay()] && n >= s.a && n < s.b)) return ["busy", "In class now"];
+      return ["ok", "Open and free now"]
+    }
 
-const navURL=r=>{const ok=/^-?\d+(\.\d+)?$/.test(r.lat)&&/^-?\d+(\.\d+)?$/.test(r.lng);
- const dest=ok?r.lat+","+r.lng:encodeURIComponent((r.building||r.name)+" Dayeh University");
- return"https://www.google.com/maps/dir/?api=1&travelmode=walking&destination="+dest};
-const safeImg=u=>/^(https?:\/\/\S+|[\w\-\/.]+\.(png|jpe?g|webp|svg))$/i.test(u||"")?u:"";
-const num=v=>/^\d+(\.\d+)?$/.test(v||"")&&+v<=100;
-function route(r){const st=(r.steps||"").split(">").map(x=>x.trim()).filter(Boolean);
- return st.length?`<ol class="route">${st.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:(r.directions?esc(r.directions):"No indoor directions yet.")}
-function plan(r){if(!safeImg(r.floor_img)||!num(r.pin_x)||!num(r.pin_y))return"";
- return`<h2>Floor plan</h2><div class="plan"><img src="${esc(r.floor_img)}" alt="Floor plan, floor ${esc(r.floor)}"><i style="left:${+r.pin_x}%;top:${+r.pin_y}%" title="${esc(r.id)}"></i></div>`}
-const BIG=`<svg class="bigleaf" viewBox="0 0 200 200"><path d="M20 150C20 70 70 25 175 15c8 80-30 135-155 135z" fill="#a6e36a"/><path d="M20 190L140 60" stroke="#073620" stroke-width="5" fill="none"/></svg>`;
+    const navURL = r => {
+      const ok = /^-?\d+(\.\d+)?$/.test(r.lat) && /^-?\d+(\.\d+)?$/.test(r.lng);
+      const dest = ok ? r.lat + "," + r.lng : encodeURIComponent((r.building || r.name) + " Dayeh University");
+      return "https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=" + dest
+    };
+    const safeImg = u => /^(https?:\/\/\S+|[\w\-\/.]+\.(png|jpe?g|webp|svg))$/i.test(u || "") ? u : "";
+    const num = v => /^\d+(\.\d+)?$/.test(v || "") && +v <= 100;
+    function route(r) {
+      const st = (r.steps || "").split(">").map(x => x.trim()).filter(Boolean);
+      return st.length ? `<ol class="route">${st.map(x => `<li>${esc(x)}</li>`).join("")}</ol>` : (r.directions ? esc(r.directions) : "No indoor directions yet.")
+    }
+    function plan(r) {
+      if (!safeImg(r.floor_img) || !num(r.pin_x) || !num(r.pin_y)) return "";
+      return `<h2>Floor plan</h2><div class="plan"><img src="${esc(r.floor_img)}" alt="Floor plan, floor ${esc(r.floor)}"><i style="left:${+r.pin_x}%;top:${+r.pin_y}%" title="${esc(r.id)}"></i></div>`
+    }
+    const BIG = `<svg class="bigleaf" viewBox="0 0 200 200"><path d="M20 150C20 70 70 25 175 15c8 80-30 135-155 135z" fill="#a6e36a"/><path d="M20 190L140 60" stroke="#073620" stroke-width="5" fill="none"/></svg>`;
 
-function home(rooms){
- const now=new Date(),open=rooms.filter(r=>status(r,now)[0]!="no").length,bld=new Set(rooms.map(r=>r.building)).size;
- const types=["All","Free now",...new Set(rooms.map(r=>r.type).filter(Boolean))];
- $.innerHTML=`
+    function home(rooms) {
+      const now = new Date(), open = rooms.filter(r => status(r, now)[0] != "no").length, bld = new Set(rooms.map(r => r.building)).size;
+      const types = ["All", "Free now", ...new Set(rooms.map(r => r.type).filter(Boolean))];
+      $.innerHTML = `
  <div class="hero">${BIG}<div class="wrap"><h1>Find your way around Dayeh</h1>
   <p>Search any room, see if it’s open, and check today’s schedule. Or just scan the QR code at the door.</p>
   <div class="search"><input id="q" type="search" placeholder="Try “H301” or “Library”" aria-label="Search places"><button type="button" onclick="document.getElementById('places').scrollIntoView()">Search</button></div>
-  <div class="chips" id="chips">${types.map((t,i)=>`<button class="chip ${i?"":"on"}" data-t="${esc(t)}">${esc(t)}</button>`).join("")}</div></div></div>
+  <div class="chips" id="chips">${types.map((t, i) => `<button class="chip ${i ? "" : "on"}" data-t="${esc(t)}">${esc(t)}</button>`).join("")}</div></div></div>
  <div class="wrap"><div class="stats"><div class="stat"><b>${rooms.length}</b><span>Places</span></div><div class="stat"><b>${open}</b><span>Open now</span></div><div class="stat"><b>${bld}</b><span>Buildings</span></div></div>
  <section id="places"><h2>Places</h2><p class="lead" id="count"></p><div class="list" id="list"></div></section>
  <section id="how"><h2>How to use</h2><p class="lead">Three taps from the hallway to the answer.</p>
@@ -160,38 +718,47 @@ function home(rooms){
   <div class="step"><h3>2. Read</h3><p>See the room name, opening hours, directions and today’s classes.</p></div>
   <div class="step"><h3>3. Report</h3><p>Something broken? Send a report in a few seconds.</p></div></div></section>
  <section id="report"><div class="band"><div><h2>Found a problem?</h2><p>Broken projector, wrong opening hours or a missing sign.</p></div>
-  ${safe(REPORT_URL)?`<a class="btn" href="${esc(REPORT_URL)}">Report a problem</a>`:`<a class="btn" href="#places">Choose a room to report</a>`}</div></section>
+  ${safe(REPORT_URL) ? `<a class="btn" href="${esc(REPORT_URL)}">Report a problem</a>` : `<a class="btn" href="#places">Choose a room to report</a>`}</div></section>
  <section id="about"><h2>About</h2><p class="lead" style="max-width:640px">Smart Campus is a student project that puts a QR code at key places on campus. Each code opens a mobile page that reads live data from a Google Sheet, so staff can update information in one place.</p></section></div>`;
- let type="All",txt="";
- const draw=()=>{const x=rooms.filter(r=>(type=="All"||(type=="Free now"?status(r,new Date())[0]=="ok":r.type==type))&&(r.id+r.name+r.building).toLowerCase().includes(txt));
-  document.getElementById("count").textContent=x.length+(x.length==1?" place":" places");
-  document.getElementById("list").innerHTML=x.length?x.map(r=>`<a class="row" href="?id=${encodeURIComponent(r.id)}"><div class="code">${esc(r.id)}</div><div>${esc(r.name)}<span>${esc(r.building)} · floor ${esc(r.floor)}</span></div></a>`).join(""):`<p class="msg">No match. Check the spelling or try a building name.</p>`};
- draw();
- document.getElementById("q").oninput=e=>{txt=e.target.value.toLowerCase();draw()};
- document.getElementById("chips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;type=b.dataset.t;
-  document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c==b));draw()}}
+      let type = "All", txt = "";
+      const draw = () => {
+        const x = rooms.filter(r => (type == "All" || (type == "Free now" ? status(r, new Date())[0] == "ok" : r.type == type)) && (r.id + r.name + r.building).toLowerCase().includes(txt));
+        document.getElementById("count").textContent = x.length + (x.length == 1 ? " place" : " places");
+        document.getElementById("list").innerHTML = x.length ? x.map(r => `<a class="row" href="?id=${encodeURIComponent(r.id)}"><div class="code">${esc(r.id)}</div><div>${esc(r.name)}<span>${esc(r.building)} · floor ${esc(r.floor)}</span></div></a>`).join("") : `<p class="msg">No match. Check the spelling or try a building name.</p>`
+      };
+      draw();
+      document.getElementById("q").oninput = e => { txt = e.target.value.toLowerCase(); draw() };
+      document.getElementById("chips").onclick = e => {
+        const b = e.target.closest(".chip"); if (!b) return; type = b.dataset.t;
+        document.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c == b)); draw()
+      }
+    }
 
-function room(r){
- const now=new Date(),[cls,label]=status(r,now),d=DAYS[now.getDay()],n=now.getHours()*60+now.getMinutes();
- const today=schedule(r).filter(s=>s.day==d).sort((a,b)=>a.a-b.a);
- $.innerHTML=`<div class="rhead"><div class="wrap plate"><b>${esc(r.id)}</b><p>${esc(r.name)}</p><p>${esc(r.building)} · Floor ${esc(r.floor)}</p></div></div>
+    function room(r) {
+      const now = new Date(), [cls, label] = status(r, now), d = DAYS[now.getDay()], n = now.getHours() * 60 + now.getMinutes();
+      const today = schedule(r).filter(s => s.day == d).sort((a, b) => a.a - b.a);
+      $.innerHTML = `<div class="rhead"><div class="wrap plate"><b>${esc(r.id)}</b><p>${esc(r.name)}</p><p>${esc(r.building)} · Floor ${esc(r.floor)}</p></div></div>
  <div class="wrap" style="padding-bottom:30px"><span class="status ${cls}">${label}</span>
  <div class="cols"><div><h2>Opening hours</h2><div class="card">${esc(r.open_time)} – ${esc(r.close_time)}</div>
  <h2>Route inside the building</h2><div class="card">${route(r)}</div>
  ${plan(r)}</div>
- <div><h2>Today’s schedule</h2><div class="card">${today.length?`<ul class="sch">${today.map(s=>`<li class="${n>=s.a&&n<s.b?"now":""}"><time>${s.t1} – ${s.t2}</time><span>${esc(s.what||"Booked")}</span></li>`).join("")}</ul>`:"No classes listed for today."}</div></div></div>
- <div class="btns"><a class="btn main" href="${esc(navURL(r))}" target="_blank" rel="noopener">Navigate to ${esc(r.building||"this place")}</a>
- ${safe(r.map_url)?`<a class="btn" href="${esc(safe(r.map_url))}" target="_blank" rel="noopener">View on map</a>`:""}
- ${safe(r.report_url||REPORT_URL)?`<a class="btn" href="${esc(safe(r.report_url||REPORT_URL))}">Report a broken item</a>`:""}
+ <div><h2>Today’s schedule</h2><div class="card">${today.length ? `<ul class="sch">${today.map(s => `<li class="${n >= s.a && n < s.b ? "now" : ""}"><time>${s.t1} – ${s.t2}</time><span>${esc(s.what || "Booked")}</span></li>`).join("")}</ul>` : "No classes listed for today."}</div></div></div>
+ <div class="btns"><a class="btn main" href="${esc(navURL(r))}" target="_blank" rel="noopener">Navigate to ${esc(r.building || "this place")}</a>
+ ${safe(r.map_url) ? `<a class="btn" href="${esc(safe(r.map_url))}" target="_blank" rel="noopener">View on map</a>` : ""}
+ ${safe(r.report_url || REPORT_URL) ? `<a class="btn" href="${esc(safe(r.report_url || REPORT_URL))}">Report a broken item</a>` : ""}
  <a class="btn" href="index.html#places">All places</a></div></div>`}
 
-async function main(){
- try{
-  const t=SHEET_CSV_URL?await (await fetch(SHEET_CSV_URL)).text():DEMO;
-  const rooms=parseCSV(t),id=new URLSearchParams(location.search).get("id");
-  if(!id)return home(rooms);
-  const r=rooms.find(x=>x.id.toLowerCase()==id.toLowerCase());
-  r?room(r):($.innerHTML=`<div class="wrap" style="padding:40px 20px"><h2>Room not found</h2><p class="msg">No place has the code “${esc(id)}”.</p><a class="btn main" href="index.html#places">All places</a></div>`);
- }catch(e){$.innerHTML=`<div class="wrap" style="padding:40px 20px"><h2>Can’t load data</h2><p class="msg">Check your connection and reload. If you run this site, check that the sheet is published as CSV.</p></div>`}}
-main();
-</script></body></html>
+    async function main() {
+      try {
+        const t = SHEET_CSV_URL ? await (await fetch(SHEET_CSV_URL)).text() : DEMO;
+        const rooms = parseCSV(t), id = new URLSearchParams(location.search).get("id");
+        if (!id) return home(rooms);
+        const r = rooms.find(x => x.id.toLowerCase() == id.toLowerCase());
+        r ? room(r) : ($.innerHTML = `<div class="wrap" style="padding:40px 20px"><h2>Room not found</h2><p class="msg">No place has the code “${esc(id)}”.</p><a class="btn main" href="index.html#places">All places</a></div>`);
+      } catch (e) { $.innerHTML = `<div class="wrap" style="padding:40px 20px"><h2>Can’t load data</h2><p class="msg">Check your connection and reload. If you run this site, check that the sheet is published as CSV.</p></div>` }
+    }
+    main();
+  </script>
+</body>
+
+</html>
