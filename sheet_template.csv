@@ -1,0 +1,2 @@
+id,name,building,floor,type,open_time,close_time,directions,map_url,report_url,schedule,lat,lng,steps,floor_img,pin_x,pin_y
+H301,Lecture Room H301,Building H (Engineering),3,Classroom,08:00,18:00,,,,"Fri 09:00-11:00 Calculus",24.0004119,120.5984017,Main entrance>Take the lift to 3F>Turn left>H301 is the 2nd door,plans/floor-3f.svg,15,24
