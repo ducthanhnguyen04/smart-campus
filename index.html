@@ -539,51 +539,115 @@
       margin-top: 22px
     }
 
+    .route-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--mute);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--line)
+    }
+
     .route {
       list-style: none;
       margin: 0;
-      padding: 0;
-      counter-reset: s
+      padding: 0
     }
 
     .route li {
       position: relative;
-      padding: 0 0 18px 44px;
-      counter-increment: s
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 0 0 18px
     }
 
     .route li:last-child {
       padding-bottom: 0
     }
 
-    .route li::before {
-      content: counter(s);
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: var(--ink);
-      color: var(--sign);
-      font: 800 15px "Bricolage Grotesque";
-      display: grid;
-      place-items: center
-    }
-
     .route li:not(:last-child)::after {
       content: "";
       position: absolute;
-      left: 14px;
-      top: 32px;
+      left: 17px;
+      top: 38px;
       bottom: 2px;
       width: 2px;
       background: var(--line)
     }
 
-    .route li:last-child::before {
+    .step-ic {
+      flex: 0 0 36px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--sign);
+      font: 800 15px "Bricolage Grotesque";
+      display: grid;
+      place-items: center;
+      position: relative;
+      z-index: 1
+    }
+
+    .step-ic svg {
+      width: 19px;
+      height: 19px
+    }
+
+    .route li.is-turn_left .step-ic,
+    .route li.is-turn_right .step-ic,
+    .route li.is-straight .step-ic {
+      background: #e6f5d6;
+      color: var(--ink);
+      border: 1.5px solid #b9de9a
+    }
+
+    .route li.is-elevator .step-ic,
+    .route li.is-stairs .step-ic,
+    .route li.is-floor .step-ic {
+      background: var(--deep);
+      color: #fff
+    }
+
+    .route li.is-dest .step-ic {
       background: var(--sign);
-      color: var(--deep)
+      color: var(--deep);
+      box-shadow: 0 0 0 3px #e6f5d6
+    }
+
+    .step-body {
+      min-width: 0;
+      padding-top: 1px
+    }
+
+    .step-tag {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: var(--mute);
+      line-height: 1.2;
+      margin-bottom: 2px
+    }
+
+    .route li.is-dest .step-tag {
+      color: var(--ok)
+    }
+
+    .step-txt {
+      display: block;
+      color: var(--ink);
+      line-height: 1.38
+    }
+
+    .route li.is-dest .step-txt {
+      font-weight: 600
     }
 
     .plan {
@@ -693,9 +757,53 @@ OFF,Department Office,Building C,1,Office,09:00,17:00,"Building C, first door on
     };
     const safeImg = u => /^(https?:\/\/\S+|[\w\-\/.]+\.(png|jpe?g|webp|svg))$/i.test(u || "") ? u : "";
     const num = v => /^\d+(\.\d+)?$/.test(v || "") && +v <= 100;
+    const STEP_META = {
+      entrance: { label: "Entrance", svg: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5M3 12h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>` },
+      elevator: { label: "Elevator", svg: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m9 10 3-3 3 3M9 14l3 3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>` },
+      stairs: { label: "Stairs", svg: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h4v-4h4v-4h4V7h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>` },
+      floor: { label: "Change floor", svg: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 4 8l8 4 8-4-8-4ZM4 12l8 4 8-4M4 16l8 4 8-4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>` },
+      turn_left: { label: "Turn left", svg: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 19V9a2 2 0 0 0-2-2H6m4-4L6 7l4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>` },
+      turn_right: { label: "Turn right", svg: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19V9a2 2 0 0 1 2-2h9m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>` },
+      straight: { label: "Go straight", svg: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-5 5 5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>` },
+      dest: { label: "Destination", svg: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.2a7 7 0 1 0-14 0C5 14.8 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="9.8" r="2.5" fill="currentColor"/></svg>` },
+      walk: { label: "Step", svg: "" }
+    };
+    const normStep = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
+    function stepType(text, idx, total, roomId) {
+      const s = normStep(text), id = normStep(roomId);
+      const isLast = total > 1 && idx === total - 1;
+      const mentionsRoom = id && new RegExp(`(^|[^a-z0-9])${id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z0-9]|$)`).test(s);
+      const isTurnRight = /\b(re|queo|turn)\s+(?:ben\s+|phia\s+)?phai\b|\b(turn|go|keep|bear)\s+right\b/.test(s);
+      const isTurnLeft = /\b(re|queo|turn)\s+(?:ben\s+|phia\s+)?trai\b|\b(turn|go|keep|bear)\s+left\b/.test(s);
+      const hasRoomHint = mentionsRoom || /\b(phong|room|cua thu|dich|destination|arrive|toi noi|den noi)\b/.test(s);
+      if (isLast && (hasRoomHint || (!isTurnRight && !isTurnLeft && !/\b(thang may|lift|elevator|cau thang|stairs?|di thang|go straight)\b/.test(s)))) return "dest";
+      if (isTurnRight) return "turn_right";
+      if (isTurnLeft) return "turn_left";
+      if (/\b(thang may|lift|elevator)\b/.test(s)) return "elevator";
+      if (/\b(thang bo|cau thang|stairs?|staircase)\b/.test(s)) return "stairs";
+      if (/\b(di thang|tiep tuc thang|thang theo|thang toi|go straight|walk straight|straight ahead|continue straight|along the corridor|doc hanh lang|hanh lang|corridor|hallway)\b/.test(s)) return "straight";
+      if (/\b(ben phai|on (?:the |your )?right)\b/.test(s)) return "turn_right";
+      if (/\b(ben trai|on (?:the |your )?left)\b/.test(s)) return "turn_left";
+      if (/\b(cua chinh|cong chinh|loi vao|vao cua|vao toa|main entrance|front door|main door|entrance|enter|gate|lobby|sanh)\b/.test(s)) return "entrance";
+      if (/\b(tang\s*\d+|lau\s*\d+|\d+\s*f|floor\s*\d+|len tang|xuong tang)\b/.test(s)) return "floor";
+      if (isLast || hasRoomHint) return "dest";
+      return "walk";
+    }
+    function parseSteps(r) {
+      const src = (r.steps || "").trim();
+      if (src) return src.split(">").map(x => x.trim()).filter(Boolean);
+      const dir = (r.directions || "").trim();
+      return dir.includes(">") ? dir.split(">").map(x => x.trim()).filter(Boolean) : [];
+    }
     function route(r) {
-      const st = (r.steps || "").split(">").map(x => x.trim()).filter(Boolean);
-      return st.length ? `<ol class="route">${st.map(x => `<li>${esc(x)}</li>`).join("")}</ol>` : (r.directions ? esc(r.directions) : "No indoor directions yet.")
+      const st = parseSteps(r);
+      if (!st.length) return r.directions ? esc(r.directions) : "No indoor directions yet.";
+      const items = st.map((x, i) => {
+        const type = stepType(x, i, st.length, r.id), meta = STEP_META[type];
+        const icon = meta.svg || String(i + 1);
+        return `<li class="is-${type}"><span class="step-ic" aria-hidden="true">${icon}</span><div class="step-body"><span class="step-tag">Step ${i + 1} · ${meta.label}</span><span class="step-txt">${esc(x)}</span></div></li>`;
+      }).join("");
+      return `<div class="route-meta"><span>${st.length} ${st.length === 1 ? "step" : "steps"}</span><span>To ${esc(r.id)}</span></div><ol class="route">${items}</ol>`;
     }
     function plan(r) {
       if (!safeImg(r.floor_img) || !num(r.pin_x) || !num(r.pin_y)) return "";
